@@ -1,19 +1,25 @@
+import tabulate
 from services.basereport import BaseServices
 
-from csv_d.read_csv import generator_read_csv_file
 
 class AverageRating(BaseServices):
 
-    def activate_script(self):
-        "Генерация отчета"
-        answer = list()
-        for file in self.paths:
-            read = generator_read_csv_file(file)
-            for element in read:
-                answer.append(element)
-        self.__sorted_output_file(answer)
-        return answer
+    def activate_script(self) -> str:
+        """Генерация отчета с сортировкой по среднему рейтингу"""
+        data = list()
+        company = dict()
 
-    def __sorted_output_file(self, data: list[dict]):
-        """Сортировка конечного списка"""
-        return data.sort(key=lambda x: x["rating"])
+        self.read_files()
+
+        for element in self.data_files:
+            company.setdefault(element['brand'], []).append(float(element['rating']))
+
+        for name, values in company.items():
+            data.append((name, round(sum(values) / len(values), 2)))
+
+        self.__sorted_output_file(data)
+        return tabulate.tabulate(data, headers=('brand', 'rating'), showindex=range(1, len(data) + 1), tablefmt='grid')
+
+    def __sorted_output_file(self, data: list[dict]) -> None:
+        """Сортировка по среднему рейтингу от большего к меньшему"""
+        return data.sort(key=lambda x: x[1], reverse=True)

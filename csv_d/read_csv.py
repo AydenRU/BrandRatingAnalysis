@@ -4,7 +4,7 @@ from typing import Generator
 
 
 def generator_read_csv_file(path: str) -> Generator[dict, None, None]:
-    "Читает .csv_d file и возвращает объект генератор (Построчно выводит строку в формате dict)"
+    """Читает .csv_d file и возвращает объект генератор (Построчно выводит строку в формате dict)"""
     try:
         if not path.endswith(".csv"):
             type_file = path[-4:]

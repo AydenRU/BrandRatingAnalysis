@@ -14,7 +14,7 @@ if __name__ == "__main__":
                          default="data.txt")
     flags = command.parse_args()
     b = AverageRating(flags.files)
-
+    print(b.activate_script())
 
 
 

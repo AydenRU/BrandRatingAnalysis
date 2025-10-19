@@ -2,6 +2,7 @@ import argparse
 
 from services.average_rating import AverageRating
 
+from core.reports import reports
 
 if __name__ == "__main__":
     command = argparse.ArgumentParser(description="Команда собирает N - file формата .csv. Сортирует и возвращает отчет.")
@@ -13,8 +14,14 @@ if __name__ == "__main__":
                          type=str,
                          default="data.txt")
     flags = command.parse_args()
-    b = AverageRating(flags.files)
-    print(b.activate_script())
+
+    if flags.report in reports:
+        service = reports[flags.report](flags.files)
+        print(service.activate_script())
+    else:
+        print("Error: Данного report не существует")
+
+
 
 
 

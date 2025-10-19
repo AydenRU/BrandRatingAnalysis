@@ -1,6 +1,6 @@
 import argparse
 
-from csv_d.read_csv import generator_read_csv_file
+from services.average_rating import AverageRating
 
 
 if __name__ == "__main__":
@@ -13,9 +13,8 @@ if __name__ == "__main__":
                          type=str,
                          default="data.txt")
     flags = command.parse_args()
-    read_file = generator_read_csv_file(flags.files[0])
-    for i in read_file:
-        print(i)
+    b = AverageRating(flags.files)
+
 
 
 

@@ -9,7 +9,6 @@ def generator_read_csv_file(path: str) -> Generator[dict, None, None]:
         if not path.endswith(".csv"):
             type_file = path[-4:]
             raise csv.Error(type_file)
-
         with open(path, 'r') as csv_file:
             file = csv.DictReader(csv_file)
             for row in file:

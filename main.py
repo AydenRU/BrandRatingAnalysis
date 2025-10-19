@@ -1,7 +1,5 @@
 import argparse
 
-from services.average_rating import AverageRating
-
 from core.reports import reports
 
 if __name__ == "__main__":
@@ -11,8 +9,7 @@ if __name__ == "__main__":
                          type=str)
     command.add_argument("--report",
                          nargs="?",
-                         type=str,
-                         default="data.txt")
+                         type=str)
     flags = command.parse_args()
 
     if flags.report in reports:

@@ -11,12 +11,14 @@ if __name__ == "__main__":
                          nargs="?",
                          type=str)
     flags = command.parse_args()
-
-    if flags.report in reports:
-        service = reports[flags.report](flags.files)
-        print(service.activate_script())
-    else:
-        print("Error: Данного report не существует")
+    try:
+        if flags.report in reports:
+            service = reports[flags.report](flags.files)
+            print(service.activate_script())
+        else:
+            raise Exception("Error: Данного report не существует")
+    except Exception as error:
+        print(error)
 
 
 

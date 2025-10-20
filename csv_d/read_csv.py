@@ -15,8 +15,10 @@ def generator_read_csv_file(path: str) -> Generator[dict, None, None]:
                 yield row
 
     except FileNotFoundError as error:
-        print(f"Файл не был найден или не существует : {error}")
+        text = f"Файл не был найден или не существует : {error}"
+        raise FileNotFoundError(text)
     except csv.Error as error:
-        print(f"Данный файл не соответствует формату .csv: {error}")
+        text = f"Данный файл не соответствует формату .csv: {error}"
+        raise csv.Error(text)
     except Exception as error:
-        print(error)
+        raise Exception(error)
